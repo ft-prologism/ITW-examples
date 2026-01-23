@@ -32,7 +32,6 @@ class OrderItem:
         quantity: Number of items (must be positive)
         unit_price: Price per item (must be positive)
     """
-    # TODO: Define the attributes
     # Hint: use the @dataclass decorator - attributes are already started for you
     
     product_id: str
@@ -57,8 +56,7 @@ class ShippingAddress:
         postal_code: Postal/ZIP code
         country: Country name
     """
-    # TODO: Define the attributes
-    
+       
     street: str
     city: str
     postal_code: str
