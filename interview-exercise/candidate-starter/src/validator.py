@@ -1,7 +1,6 @@
 """
 Order Validation
 
-TODO: Implement validation functions.
 
 Validation rules:
 - customer_id: required, non-empty string
@@ -36,16 +35,25 @@ def validate_order(order: Order) -> tuple[bool, list[str]]:
     """
     errors = []
     
-    # TODO: Validate customer_id
-    # - Must not be None or empty string
+    # Validate customer_id
+    if not order.customer_id or not order.customer_id.strip():
+        errors.append("customer_id is required")    
     
-    # TODO: Validate items
-    # - Must have at least one item
-    # - Each item must be valid (use validate_item helper)
+    #  Validate items
+
+    if not order.items or len(order.items) == 0:
+        errors.append("at least one item is required")
+    else:
+        for index, item in enumerate(order.items):
+            item_errors = validate_item(item, index)
+            errors.extend(item_errors)
     
-    # TODO: Validate shipping_address
-    # - Must not be None
-    # - All fields must be non-empty (use validate_address helper)
+    # Validate shipping_address
+    if order.shipping_address is None:
+        errors.append("shipping_address is required")
+    else:
+        address_errors = validate_address(order.shipping_address)
+        errors.extend(address_errors)
     
     is_valid = len(errors) == 0
     return is_valid, errors
@@ -70,11 +78,17 @@ def validate_item(item: OrderItem, index: int) -> list[str]:
     """
     errors = []
     
-    # TODO: Validate product_id (non-empty)
+    # Validate product_id (non-empty)
+    if not item.product_id or not item.product_id.strip():
+        errors.append("product_id is required")
     
-    # TODO: Validate quantity (must be > 0)
+    # Validate quantity (must be > 0)
+    if item.quantity <= 0:
+        errors.append("quantity must be greater than 0")
     
-    # TODO: Validate unit_price (must be > 0)
+    # Validate unit_price (must be > 0)
+    if item.unit_price <= 0:
+        errors.append("unit_price must be greater than 0")
     
     return errors
 
@@ -90,8 +104,17 @@ def validate_address(address: ShippingAddress) -> list[str]:
         List of error messages (empty if valid)
     """
     errors = []
-    
-    # TODO: Check each field is non-empty
-    # Fields: street, city, postal_code, country
+
+    if not address.street or not address.street.strip():
+        errors.append("shipping_address.street is required")
+
+    if not address.city or not address.city.strip():
+        errors.append("shipping_address.city is required")
+
+    if not address.postal_code or not address.postal_code.strip():
+        errors.append("shipping_address.postal_code is required")
+
+    if not address.country or not address.country.strip():
+        errors.append("shipping_address.country is required")
     
     return errors

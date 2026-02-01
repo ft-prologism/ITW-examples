@@ -1,7 +1,7 @@
 """
 Order Processing
 
-TODO: Implement order processing functions.
+Implement order processing functions.
 
 The processor should:
 1. Generate a unique order ID
@@ -36,9 +36,8 @@ def generate_order_id() -> str:
         
     Hint: You can use uuid.uuid4() to generate unique IDs
     """
-    # TODO: Implement this
-    # Format: "ORD-" followed by some unique characters
-    pass
+    return f"ORD-{uuid.uuid4()}"
+
 
 
 def process_order(order: Order) -> Order:
@@ -62,19 +61,26 @@ def process_order(order: Order) -> Order:
         >>> processed.status == OrderStatus.PROCESSED
         True
     """
-    # TODO: Step 1 - Validate the order
+    #  Step 1 - Validate the order
     # If invalid, raise OrderProcessingError with the error messages
+    is_valid, errors = validate_order(order)
+    if not is_valid:
+        raise OrderProcessingError("\n".join(errors))
     
-    # TODO: Step 2 - Generate order ID
-    
-    # TODO: Step 3 - Calculate total
-    
-    # TODO: Step 4 - Update status to PROCESSED
-    
-    # TODO: Step 5 - Store the order
-    
-    # TODO: Return the processed order
-    pass
+    #  Step 2 - Generate order ID
+    order.order_id = generate_order_id()
+
+    #  Step 3 - Calculate total
+    order.total = order.calculate_total()
+
+    # Step 4 - Update status to PROCESSED
+    order.status = OrderStatus.PROCESSED
+
+    # Step 5 - Store the order
+    _orders_db[order.order_id] = order
+
+    # Return the processed order
+    return order
 
 
 def get_order(order_id: str) -> Optional[Order]:
@@ -87,8 +93,7 @@ def get_order(order_id: str) -> Optional[Order]:
     Returns:
         The Order if found, None otherwise
     """
-    # TODO: Implement this
-    pass
+    return _orders_db.get(order_id)
 
 
 def get_orders_by_customer(customer_id: str) -> list[Order]:
@@ -101,8 +106,10 @@ def get_orders_by_customer(customer_id: str) -> list[Order]:
     Returns:
         List of orders for that customer (empty list if none)
     """
-    # TODO: Implement this
-    pass
+    return [
+        order for order in _orders_db.values() 
+        if order.customer_id == customer_id
+        ]
 
 
 def clear_orders() -> None:

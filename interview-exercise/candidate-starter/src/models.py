@@ -1,7 +1,6 @@
 """
 Data Models for Order Processing
 
-TODO: Complete the classes below.
 
 Each class should:
 - Store the required data
@@ -41,8 +40,8 @@ class OrderItem:
     @property
     def subtotal(self) -> float:
         """Calculate subtotal for this item."""
-        # TODO: Implement this
-        pass
+        return self.quantity * self.unit_price
+
 
 
 @dataclass
@@ -92,6 +91,5 @@ class Order:
         Returns:
             Sum of all item subtotals
         """
-        # TODO: Implement this
-        # Hint: Use the subtotal property of each OrderItem
-        pass
+        return sum(item.subtotal for item in self.items)
+
